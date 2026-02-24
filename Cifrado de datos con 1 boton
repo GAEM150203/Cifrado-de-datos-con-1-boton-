@@ -1,0 +1,21 @@
+void setup() {
+  pinMode(2, INPUT);
+  pinMode(10, INPUT);
+   pinMode(13, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int bit1 = digitalRead(2);
+  int bit2 = digitalRead(10);
+
+  int resultado = bit1 ^ bit2;  // Operación XOR
+
+  if (resultado) {
+    Serial.println("1"); digitalWrite(13, HIGH);
+  } else {
+    Serial.println("0"); digitalWrite(13, LOW);
+  }
+
+  delay(500);
+}
